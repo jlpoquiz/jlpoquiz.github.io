@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jlpoquiz.github.io/sitemap.xml
