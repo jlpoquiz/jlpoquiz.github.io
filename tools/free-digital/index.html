@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What are free digital services worth? · John Lourenze Poquiz</title>
+<meta name="description" content="See what free video calls, email and online news are worth, using prices people pay for premium versions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="John Lourenze Poquiz, applied economist">
+<meta property="og:description" content="Research and work on economic measurement, AI economics, intangible capital, productivity and the digital economy.">
+<meta property="og:url" content="https://jlpoquiz.github.io/tools/free-digital/">
+<meta property="og:image" content="https://jlpoquiz.github.io/assets/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101418'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23ffffff' text-anchor='middle'%3EJLP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+ <div class="wrap">
+  <a class="brand" href="/">John Lourenze Poquiz</a>
+  <div class="links"><a href="/">Home</a><a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/writing/">Writing</a><a href="/teaching/">Teaching</a><a href="/tools/" aria-current="page">Tools</a><a href="/cv/">CV</a><a href="#contact">Contact</a></div>
+ </div>
+</nav>
+<style>
+.fw{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.svc{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.svc input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.svc label{font-weight:700;font-size:17px;cursor:pointer}
+.svc small{grid-column:2/4;color:var(--mute);font-size:14px}
+.svc .pv{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prov{grid-column:2/4;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);flex-wrap:wrap}
+.prov button{width:36px;height:36px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font:700 18px Manrope,sans-serif;cursor:pointer}
+.prov button:focus-visible,.svc input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prov b{color:var(--ink);min-width:1ch;text-align:center}
+.svc.off{opacity:.55}
+.res{position:sticky;top:84px;border-top:3px solid var(--ink);padding-top:16px}
+.res .lab{color:var(--mute);font-weight:600;font-size:15px}
+.big{font-size:clamp(48px,7vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.yr2{font-size:20px;font-weight:700;margin-bottom:18px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--acc);transition:width .3s}
+.bar span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note2{font-size:14px;color:var(--mute);margin-top:14px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin-top:8px}
+.ctx div{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.ctx b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.steps2{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:72ch}
+.steps2 li{counter-increment:s;padding-left:44px;position:relative}
+.steps2 li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cav{padding-left:1.2em;max-width:72ch}
+.cav li{margin-bottom:8px}
+@media(max-width:820px){.fw{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+</style>
+<header class="phead"><div class="wrap"><h1>What are free digital services worth?</h1><p>You don't pay for video calls, email or online news, so they don't show up in GDP. But they're not worthless. Tick the ones you use to see what the free part is worth, using prices people pay for the premium versions.</p></div></header>
+<section class="band"><div class="wrap fw">
+ <div id="svcs" aria-label="Services you use"></div>
+ <aside class="res" aria-live="polite">
+  <div class="lab">The free services you use are worth about</div>
+  <div class="big" id="mo">$0</div>
+  <div class="yr2"><span id="mo2">a month</span>, or <span id="ann">$0</span> a year</div>
+  <div id="bars"></div>
+  <p class="note2">In 2020 US dollars. Each value is the part of a premium price that pays for features you already get free.</p>
+ </aside>
+</div></section>
+<section class="band alt"><div class="wrap">
+ <h2>Across the UK, it adds up</h2>
+ <div class="ctx">
+  <div><b>£3.2bn to £11.1bn</b>Value of free video calls, email and online news to UK households in 2020, counting one provider per user</div>
+  <div><b>Up to £25.4bn</b>Upper estimate when people use more than one provider, such as two email accounts</div>
+  <div><b>1.1% to 2%</b>Share of UK household spending this would add, if counted in the national accounts</div>
+ </div>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2>How the numbers work</h2>
+ <ol class="steps2">
+  <li><b>Start from what people pay for premium versions.</b> Zoom Pro, paid email and news subscriptions all have prices.</li>
+  <li><b>Split the price into two parts.</b> A hedonic regression across providers separates what people pay for features the free version already has from what they pay for premium-only extras, like longer calls or more storage.</li>
+  <li><b>Value the free version at the first part.</b> That's the shadow price: what the free service would cost if it were sold.</li>
+  <li><b>Scale up by users.</b> Multiply by the number of people using each service to get a national total.</li>
+ </ol>
+ <h3 style="margin-top:32px">Keep in mind</h3>
+ <ul class="cav">
+  <li>These values show what the free part would cost to buy. They don't show how much you personally enjoy it. Surveys that ask what it would take to give a service up usually give much bigger numbers.</li>
+  <li>Prices are 2020 averages in US dollars, from the paper's sample of providers.</li>
+  <li>Values change over time. The free part of video calling fell from about $1.14 a month in 2017 to $0.40 in 2020.</li>
+ </ul>
+ <p class="note2">Source: John Lourenze Poquiz, <a href="https://www.escoe.ac.uk/publications/measuring-the-value-of-free-digital-goods/">Measuring the Value of Free Digital Goods</a>, ESCoE Discussion Paper 2023-16.</p>
+</div></section>
+<script>
+{
+const S=[
+ {id:"vc",name:"Video calls",ex:"Zoom, Teams, Google Meet",p:0.40},
+ {id:"em",name:"Email",ex:"Gmail, Outlook, Yahoo",p:6.0},
+ {id:"nw",name:"Online news",ex:"News websites and apps",p:9.1}];
+const st=Object.fromEntries(S.map(s=>[s.id,{on:true,n:1}]));
+const $=i=>document.getElementById(i);
+const usd=(x,d)=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+$("svcs").innerHTML=S.map(s=>`<div class="svc" id="c-${s.id}"><input type="checkbox" id="u-${s.id}" checked><label for="u-${s.id}">${s.name}</label><span class="pv">${usd(s.p,2)}/mo</span><small>${s.ex}. Free part of a premium plan.</small><div class="prov">Providers you use <button type="button" data-id="${s.id}" data-d="-1" aria-label="Fewer ${s.name} providers">&minus;</button><b id="n-${s.id}">1</b><button type="button" data-id="${s.id}" data-d="1" aria-label="More ${s.name} providers">+</button></div></div>`).join("");
+function render(){
+ let tot=0;const rows=[];
+ S.forEach(s=>{const v=st[s.id].on?s.p*st[s.id].n:0;tot+=v;rows.push([s.name,v]);
+  $("c-"+s.id).classList.toggle("off",!st[s.id].on);$("n-"+s.id).textContent=st[s.id].n});
+ const mx=Math.max(...rows.map(r=>r[1]),0.01);
+ $("mo").textContent=usd(tot,2);$("ann").textContent=usd(tot*12,0);
+ $("bars").innerHTML=rows.map(([n,v])=>`<div class="bar"><span style="text-align:left">${n}</span><i style="width:${v/mx*100}%"></i><span>${usd(v,2)}</span></div>`).join("");
+}
+document.addEventListener("change",e=>{const m=e.target.id.match(/^u-(\w+)/);if(m){st[m[1]].on=e.target.checked;render()}});
+document.addEventListener("click",e=>{const b=e.target.closest(".prov button");if(!b)return;const s=st[b.dataset.id];s.n=Math.max(1,Math.min(5,s.n+ +b.dataset.d));if(!s.on){s.on=true;$("u-"+b.dataset.id).checked=true}render()});
+render();
+}
+</script>
+
+<footer class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <div class="cgrid">
+   <div><h3>Email</h3><p><a href="mailto:john.poquiz@pf.global">john.poquiz@pf.global</a></p><p><a href="mailto:jlp87@cam.ac.uk">jlp87@cam.ac.uk</a></p></div>
+   <div><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/john-lourenze-poquiz-5a00607a/">LinkedIn</a></p><p><a href="https://bsky.app/profile/johnlpoquiz.bsky.social">Bluesky</a></p><p><a href="https://twitter.com/JohnLPoquiz">X (Twitter)</a></p></div>
+   <div><h3>Research profiles</h3><p><a href="https://scholar.google.com/citations?user=O_oYh50AAAAJ">Google Scholar</a></p><p><a href="https://drive.google.com/file/d/1WFuCtTOhkRSOMF8n0zyDzBdSB8aEl85X/view?usp=drive_link">CV (PDF)</a></p></div>
+  </div>
+  <ul class="soc" aria-label="Profiles and contact"><li><a href="mailto:john.poquiz@pf.global" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5 7.8 6.1L19.8 6H4.2zM20 8.2l-7.4 5.8a1 1 0 0 1-1.2 0L4 8.2V18h16V8.2z"/></svg></a></li><li><a href="https://www.linkedin.com/in/john-lourenze-poquiz-5a00607a/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://bsky.app/profile/johnlpoquiz.bsky.social" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a></li><li><a href="https://twitter.com/JohnLPoquiz" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://scholar.google.com/citations?user=O_oYh50AAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li></ul>
+  <p class="foot">© 2026 John Lourenze Poquiz</p>
+ </div>
+</footer>
+</body>
+</html>
