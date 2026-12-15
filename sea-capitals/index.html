@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Southeast Asia without its capitals</title>
+<meta name="claude:search" content="An interactive map of Southeast Asia showing how much each country's economy depends on its capital or main city region. One view removes the region and shows how far GDP falls; the other imagines everyone as productive as the capital and shows how far GDP rises. Each result is matched to a country with an economy of the same size, shown as an outline and on a world map of arcs, like an economic atlas.">
+<meta name="description" content="How much would Southeast Asian economies shrink without their capital regions, and grow if everyone were as productive as the capital? An interactive map that pairs each result with a real economy of the same size.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Southeast Asia's economies lean hard on one city">
+<meta property="og:description" content="Take out Metro Manila and the Philippines' economy shrinks to Peru's size. Explore all nine countries.">
+<meta property="og:url" content="https://jlpoquiz.github.io/sea-capitals/">
+<meta property="og:image" content="https://jlpoquiz.github.io/sea-capitals/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA an atlas plate: the region's map, one city lifted out or spread across the country, each result paired with a look-alike economy
+   PICTURE Southeast Asia coloured by how much changes, capitals marked, a card with the country beside its twin
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 scale, capitals in vermilion #e0461f; night #0d0e18
+   TYPE Spectral 500 for titles and figures, Inter for text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef6);--mute:light-dark(#5b6070,#9aa0b4);--line:light-dark(#e2e4ea,#252838);--panel:light-dark(#f4f5f8,#14162a);--sea:light-dark(#eef1f7,#111428);--ctx:light-dark(#e4e6ec,#1f2236);--acc:light-dark(#1d2bd8,#9aa5f5);--cap:light-dark(#e0461f,#ff8a65);--nod:light-dark(#d5d8e0,#2a2e45);--s1:light-dark(#dfe3fb,#1c2040);--s2:light-dark(#a9b3f3,#26308a);--s3:light-dark(#6e7de8,#3a4ddd);--s4:light-dark(#3a4ddd,#7d8af0);--s5:light-dark(#1d2bd8,#c2c9fa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h1,h2,.big,.card h3{font-family:Spectral,Georgia,serif;font-weight:500}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:clamp(28px,4vw,52px)}
+.top h1{font-size:clamp(34px,4.8vw,52px);line-height:1.05;max-width:20ch}
+.lede{font-size:18px;color:var(--mute);margin-top:12px;max-width:66ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px 28px;margin-top:24px;border-top:2px solid var(--ink);padding-top:16px}
+.kpis .big{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1}
+.kpis span{font-size:14px;color:var(--mute)}
+</style>
+<header class="wrap top">
+ <h1>Southeast Asia's economies lean hard on one city</h1>
+ <p class="lede">Take the capital region out, and most economies in the region shrink by a fifth to a third. Make everyone as productive as the capital, and most would double or more. Each result is paired with a real economy of the same size.</p>
+ <div class="kpis">
+  <div><b class="big num" id="k1"></b><span id="k1l"></span></div>
+  <div><b class="big num" id="k2"></b><span id="k2l"></span></div>
+  <div><b class="big num" id="k3"></b><span id="k3l"></span></div>
+ </div>
+</header>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:24px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.fig{position:relative;width:100%;aspect-ratio:1.25/1;background:var(--sea);border-radius:10px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+path.c{stroke:var(--bg);stroke-width:.7;cursor:pointer}
+path.c:hover{filter:brightness(.92)}
+path.c.sel{stroke:var(--ink);stroke-width:1.8}
+path.x{fill:var(--ctx);stroke:var(--bg);stroke-width:.5}
+path.cap{fill:var(--cap);stroke:var(--bg);stroke-width:.6;pointer-events:none}
+text.lb{font:600 12px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3px;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-125%);display:none}
+.legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:30px;height:12px}
+.card{border-top:3px solid var(--ink);padding-top:14px}
+.pick{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.pick label{font-size:14px;color:var(--mute);font-weight:600}
+.pick select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;flex:1;min-width:180px}
+.pop{position:absolute;z-index:2;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgb(0 0 0/.18);padding:10px 34px 10px 12px;width:min(250px,70%);font-size:14px;line-height:1.4;display:none}
+.pop b{display:block;font-family:Spectral,Georgia,serif;font-weight:500;font-size:20px}
+.pop .v{font-weight:700;color:var(--acc)}
+.pop button{position:absolute;top:4px;right:4px;width:30px;height:30px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute)}
+.pop a{font-weight:600}
+.card h3{font-size:30px}
+.card .sub{font-size:14px;color:var(--mute);margin:4px 0 14px}
+.est{display:inline-block;font:700 11px Inter,sans-serif;border:1px solid var(--mute);color:var(--mute);border-radius:3px;padding:0 4px;margin-left:8px;vertical-align:4px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:6px 0 12px}
+.flow b{display:block;font-family:Spectral,Georgia,serif;font-weight:500;font-size:26px;line-height:1.1}
+.flow span{font-size:13px;color:var(--mute)}
+.flow .arrow{font-size:22px;color:var(--mute)}
+.chg{font:600 15px Inter,sans-serif;color:var(--acc)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px}
+.pair figure{margin:0;background:var(--panel);border-radius:8px;padding:8px;text-align:center}
+.pair svg{width:100%;height:120px;display:block}
+.pair figcaption{font-size:14px;font-weight:600;margin-top:4px}
+.pair figcaption small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pair path.me{fill:var(--ink)}.pair path.me2{fill:var(--cap)}.pair path.tw{fill:var(--acc)}
+.say{font-size:16px;margin:10px 0 8px}
+.also{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:1/1}}
+</style>
+<section class="band" aria-label="Map">
+ <div class="wrap">
+  <div class="tabs" id="tabs" role="group" aria-label="Scenario">
+   <button type="button" data-k="lo" aria-pressed="true">Without the capital region</button>
+   <button type="button" data-k="hi" aria-pressed="false">If everyone were as productive as the capital</button>
+  </div>
+  <div class="grid">
+   <div>
+    <div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of Southeast Asia"></svg><div class="tip" id="tip"></div><div class="pop" id="pop" role="dialog" aria-label="Country summary"></div></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <aside><div class="pick"><label for="cty">Country</label><select id="cty"></select></div><div class="card" id="card" aria-live="polite"><p class="note">Loading the map…</p></div></aside>
+  </div>
+ </div>
+</section>
+
+<style>
+.wfig{position:relative;width:100%;aspect-ratio:2/1;background:var(--sea);border-radius:10px;overflow:hidden}
+.wfig svg{position:absolute;inset:0;width:100%;height:100%}
+path.w{fill:var(--ctx);stroke:var(--bg);stroke-width:.4}
+path.w.t{fill:var(--acc)}path.w.s{fill:var(--ink)}
+path.arc{fill:none;stroke:var(--cap);stroke-width:1.6;stroke-linecap:round}
+circle.dot{fill:var(--acc);stroke:var(--bg);stroke-width:1}
+.rows{display:grid;gap:2px;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,12em);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.row:hover .rn{color:var(--acc)}
+.row .bar{height:14px;background:var(--line);border-radius:2px;position:relative}
+.row .bar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:2px}
+.row .bar em{position:absolute;left:calc(var(--w) + 6px);top:-3px;font:600 13px Inter,sans-serif;font-style:normal;white-space:nowrap}
+.row .tw{font-weight:600}
+.row .tw small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,7em) minmax(0,1fr)}.row .tw{grid-column:1/3;padding-left:0}}
+</style>
+<section class="band" style="background:var(--panel)" aria-label="All matches">
+ <div class="wrap">
+  <h2 id="wT">Every match at a glance</h2>
+  <p class="note" id="wS"></p>
+  <div class="wfig"><svg id="world" role="img" aria-label="World map linking each Southeast Asian country to its twin economy"></svg></div>
+  <div class="rows" id="rows"></div>
+ </div>
+</section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 24px;display:grid;gap:14px;max-width:76ch}
+.steps li{counter-increment:s;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right}
+.cav{padding-left:1.2em;max-width:76ch}.cav li{margin-bottom:8px}
+</style>
+<section class="band" id="method">
+ <div class="wrap">
+  <h2>How the numbers work</h2>
+  <ol class="steps">
+   <li><b>Find the capital region's weight.</b> For each country, take the capital region's share of national GDP and its GDP per person compared with the national average. For Vietnam the map uses Ho Chi Minh City, the largest economy, and for Myanmar, Yangon.</li>
+   <li><b>Take it away.</b> <code>GDP without the region = GDP × (1 − its share)</code>.</li>
+   <li><b>Spread it everywhere.</b> <code>GDP if everyone matched it = GDP × (its GDP per person ÷ national GDP per person)</code>.</li>
+   <li><b>Find the twin.</b> Compare each result with the 2025 GDP, in current US dollars, of about 95 widely recognized economies, and pick the closest. Limiting the list to familiar names makes some matches a little looser.</li>
+  </ol>
+  <div class="scroll"><table id="tbl"><thead><tr><th>Country</th><th>Region</th><th class="n">Share of GDP</th><th class="n">Share of people</th><th class="n">GDP per person vs national</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin:28px 0 10px;font-size:17px">Keep in mind</h3>
+  <ul class="cav">
+   <li><b>These are thought experiments, not forecasts.</b> Remove a capital and the rest of the country loses its customers, ports and suppliers too, so the real fall would be larger. Nor could every province match the capital, which gains from head offices, government and commuters who live outside it.</li>
+   <li><b>Capitals look richer than their residents.</b> Regional GDP counts output where it happens, so commuters and head-office profits inflate it.</li>
+   <li><b>Cambodia, Laos, Myanmar and Timor-Leste figures are estimates</b> (marked <span class="est" style="margin:0">est.</span>). They don't publish regional GDP, so these use Global Data Lab's survey-based regional income estimates with census populations. Dili's share looks large partly because Timor-Leste's oil income doesn't show up in any region.</li>
+   <li><b>Years differ a little.</b> Regional figures run from 2023 to 2025; national GDP and the twins use 2025 World Bank data (Taiwan from its central bank).</li>
+   <li><b>Brunei and Singapore are left out.</b> Brunei publishes no regional GDP, and Singapore is a city-state.</li>
+  </ul>
+  <p class="note" style="margin-top:18px">Sources: Philippine Statistics Authority, BPS-Statistics Indonesia, Thailand's NESDC and NSO, Ho Chi Minh City government and Vietnam's GSO, Department of Statistics Malaysia, Global Data Lab, national censuses, World Bank (GDP, current US$), Central Bank of the Republic of China (Taiwan). Maps: Natural Earth.</p>
+  <p class="note">Model and method by John Lourenze Poquiz.<br><a href="https://jlpoquiz.github.io/">jlpoquiz.github.io</a></p>
+ </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const big=v=>v>=1e12?"$"+(v/1e12).toFixed(2)+" trillion":v>=1e10?"$"+Math.round(v/1e9)+"bn":"$"+(v/1e9).toFixed(1)+"bn";
+const pc=v=>Math.round(v*100)+"%";
+const mult=v=>(v>=10?v.toFixed(0):v.toFixed(1))+"×";
+const NOTE={VNM:"Ho Chi Minh City is Vietnam's largest economy; Hanoi is the capital.",MMR:"Yangon is Myanmar's largest economy; Naypyidaw is the seat of government.",PHL:"Metro Manila is the National Capital Region.",IDN:"Jakarta is moving its capital role to Nusantara, but remains the economic centre."};
+const GREY={BRN:"Brunei: no regional GDP published",SGP:"Singapore: a city-state, so no regions to compare"};
+let sc="lo",sel="PHL",D,S,TW,W,twFeat={},capFeat={},cFeat=[];
+const COLS=["--s1","--s2","--s3","--s4","--s5"].map(v=>`var(${v})`);
+const TH={lo:[.18,.22,.25,.3],hi:[1.6,1.8,2.2,2.6]};
+const val=r=>sc==="lo"?r.s:r.r;
+const fmtv=v=>sc==="lo"?"−"+pc(v):mult(v);
+const color=r=>COLS[d3.bisect(TH[sc],val(r))];
+const tw=r=>sc==="lo"?r.tlo:r.thi;
+const the=n=>n==="Philippines"?"the Philippines":n;
+const poss=n=>n==="Philippines"?"the Philippines'":n+"'s";
+const after=r=>sc==="lo"?r.lo:r.hi;
+
+const go=async()=>{
+ [D,S,TW,W]=await Promise.all(["data.json","sea.json","twins.json","world.json"].map(u=>fetch(u).then(r=>r.json())));
+ D=D.c;
+ cFeat=topojson.feature(S,S.objects.countries).features;
+ topojson.feature(S,S.objects.capitals).features.forEach(f=>capFeat[f.properties.a3]=f);
+ topojson.feature(TW,TW.objects.tw).features.forEach(f=>twFeat[f.id]=f);
+ $("cty").innerHTML=Object.entries(D).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([k,r])=>`<option value="${k}">${esc(r.n)}${r.est?" (estimate)":""}</option>`).join("");
+ $("cty").value=sel;
+ kpis();draw();card();world();rows();table();
+};
+
+function kpis(){
+ const a=Object.values(D);
+ const off=a.filter(r=>!r.est);
+ const th=D.THA,id=D.IDN,ph=D.PHL;
+ $("k1").textContent="−"+pc(th.s);$("k1l").textContent=`Thailand's GDP without Bangkok, the largest fall among countries with official data`;
+ $("k2").textContent=mult(id.r);$("k2l").textContent=`Indonesia's GDP if everyone matched Jakarta, larger than Germany's economy today`;
+ $("k3").textContent=ph.tlo[0].n;$("k3l").textContent=`The economy the Philippines would match without Metro Manila`;
+}
+
+// --- region map
+const svg=d3.select("#map"),g=svg.append("g"),proj=d3.geoMercator(),path=d3.geoPath(proj);
+function draw(){
+ const b=$("fig").getBoundingClientRect();if(!b.width)return;
+ svg.attr("viewBox",`0 0 ${b.width} ${b.height}`);
+ const focus={type:"FeatureCollection",features:cFeat.filter(f=>!f.properties.ctx&&f.properties.a3!=="SGP")};
+ proj.fitExtent([[10,10],[b.width-10,b.height-10]],focus);
+ g.selectAll("path.c,path.x").data(cFeat,d=>d.properties.a3).join("path")
+  .attr("class",d=>d.properties.ctx?"x":"c"+(d.properties.a3===sel?" sel":""))
+  .attr("d",path)
+  .attr("fill",d=>d.properties.ctx?null:(D[d.properties.a3]?color(D[d.properties.a3]):"var(--nod)"))
+  .on("mousemove",(e,d)=>{if(d.properties.ctx)return;const a=d.properties.a3,r=D[a];const t=$("tip"),fb=$("fig").getBoundingClientRect();t.style.display="block";t.style.left=(e.clientX-fb.left)+"px";t.style.top=(e.clientY-fb.top)+"px";t.textContent=r?`${r.n}: ${fmtv(val(r))}, like ${tw(r)[0].n}`:(GREY[a]||a)})
+  .on("mouseleave",()=>$("tip").style.display="none")
+  .on("click",(e,d)=>{const a=d.properties.a3;if(D[a]){const fb=$("fig").getBoundingClientRect();choose(a,[e.clientX-fb.left,e.clientY-fb.top]);}});
+ g.selectAll("path.cap").data(Object.values(capFeat)).join("path").attr("class","cap").attr("d",path);
+ g.selectAll("path.sel").raise();
+ const LL={PHL:[128.2,13.2],IDN:[114,-1],MYS:[102,4.3],VNM:[108.3,14.2],LAO:[103.2,19.6],THA:[101,15.6],KHM:[105,12.7],MMR:[96,21.5],TLS:[125.8,-10.2]};
+ const lab=Object.entries(D).map(([a,r])=>{const c=proj(LL[a]);return{a,t:fmtv(val(r)),x:c[0],y:c[1]}});
+ g.selectAll("text.lb").data(lab,d=>d.a).join("text").attr("class","lb").attr("text-anchor","middle").attr("x",d=>d.x).attr("y",d=>d.y).text(d=>d.t);
+ $("legend").innerHTML=`<span>${sc==="lo"?"GDP fall without the capital region":"GDP multiple if everyone matched the capital"}:</span>`+COLS.map((c,i)=>`<span><i style="background:${c}"></i></span>`).join("")+`<span>${sc==="lo"?"under 18% to over 30%":"under 1.6× to over 2.6×"}</span><span><i style="background:var(--cap);width:14px"></i> capital region</span><span><i style="background:var(--nod);width:14px"></i> no data</span>`;
+}
+new ResizeObserver(()=>{if(D){draw();world();}}).observe($("fig"));
+
+function shape(f,cls,extra){
+ const p=d3.geoMercator(),pa=d3.geoPath(p);
+ const fc={type:"FeatureCollection",features:[f]};
+ if(f.properties&&f.properties.lon>150){}
+ p.fitExtent([[6,6],[154,114]],fc);
+ let s=`<svg viewBox="0 0 160 120" aria-hidden="true"><path class="${cls}" d="${pa(f)}"/>`;
+ if(extra)s+=`<path class="me2" d="${pa(extra)}"/>`;
+ return s+"</svg>";
+}
+function choose(a,pt){
+ sel=a;$("cty").value=a;draw();card();$("tip").style.display="none";
+ const pop=$("pop");
+ if(!pt){pop.style.display="none";return}
+ const r=D[a],t0=tw(r)[0],fb=$("fig").getBoundingClientRect();
+ pop.innerHTML=`<button type="button" aria-label="Close">×</button><b>${esc(r.n)}</b>${sc==="lo"?`Without ${esc(r.reg)}: <span class="v">−${pc(r.s)}</span>, to ${big(r.lo)}`:`As productive as ${esc(r.reg)}: <span class="v">${mult(r.r)}</span>, to ${big(r.hi)}`}<br>About the size of <b style="display:inline;font:inherit;font-weight:700">${esc(t0.n)}</b>${window.innerWidth<900?'<br><a href="#card">See the full comparison</a>':""}`;
+ pop.style.display="block";
+ const w=pop.offsetWidth,h=pop.offsetHeight;
+ pop.style.left=Math.max(6,Math.min(pt[0]-w/2,fb.width-w-6))+"px";
+ pop.style.top=(pt[1]-h-14>6?pt[1]-h-14:Math.min(pt[1]+14,fb.height-h-6))+"px";
+}
+$("pop").addEventListener("click",e=>{if(e.target.closest("button"))$("pop").style.display="none";if(e.target.closest("a")){e.preventDefault();$("card").scrollIntoView({behavior:"smooth",block:"start"});}});
+$("cty").addEventListener("change",e=>choose(e.target.value));
+function card(){
+ const r=D[sel],t=tw(r),t0=t[0];
+ const me=cFeat.find(x=>x.properties.a3===sel);
+ const twf=twFeat[t0.num];
+ const lo=sc==="lo";
+ const say=lo?`Take away ${esc(r.reg)}, which produces <b>${pc(r.s)}</b> of the economy with ${pc(r.p)} of the people, and ${esc(poss(r.n))} GDP falls to <b>${big(r.lo)}</b>. That's about the size of <b>${esc(t0.n)}</b>'s economy (${big(t0.g)}).`
+  :`The average person in ${esc(r.reg)} produces <b>${mult(r.r)}</b> as much as the national average. If everyone in ${esc(the(r.n))} matched that, GDP would reach <b>${big(r.hi)}</b>, close to <b>${esc(t0.n)}</b> (${big(t0.g)}).`;
+ $("card").innerHTML=`<h3>${esc(r.n)}${r.est?'<span class="est" title="Estimate: no official regional GDP">est.</span>':""}</h3>
+ <p class="sub">Capital region: ${esc(r.reg)}${NOTE[sel]?". "+esc(NOTE[sel]):""}</p>
+ <div class="flow"><div><b class="num">${big(r.gdp)}</b><span>GDP, ${r.gy}</span></div><div class="arrow" aria-hidden="true">→</div><div><b class="num">${big(after(r))}</b><span class="chg">${lo?"−"+pc(r.s):mult(r.r)+" today's"}</span></div></div>
+ <div class="pair"><figure>${shape(me,"me",capFeat[sel])}<figcaption>${esc(r.n)}<small>${lo?"without "+esc(r.reg):"as productive as "+esc(r.reg)}</small></figcaption></figure>
+ <figure>${twf?shape(twf,"tw"):""}<figcaption>${esc(t0.n)}<small>${big(t0.g)}</small></figcaption></figure></div>
+ <p class="note" style="margin:0">Outlines not to scale.</p>
+ <p class="say">${say}</p>
+ <p class="also">Also close: ${t.slice(1).map(x=>`${esc(x.n)} (${big(x.g)})`).join(", ")}.</p>`;
+}
+
+// --- world arcs
+const wsvg=d3.select("#world"),wg=wsvg.append("g"),wp=d3.geoNaturalEarth1().rotate([-150,0]),wpath=d3.geoPath(wp);
+function world(){
+ const el=document.querySelector(".wfig").getBoundingClientRect();if(!el.width)return;
+ wsvg.attr("viewBox",`0 0 ${el.width} ${el.height}`);
+ const land=topojson.feature(W,W.objects.countries).features.filter(f=>f.id!=="010");
+ wp.fitExtent([[6,6],[el.width-6,el.height-6]],{type:"FeatureCollection",features:land});
+ const twins=new Set(Object.values(D).map(r=>tw(r)[0].num)),seas=new Set(Object.values(D).map(r=>r.num));
+ wg.selectAll("path.w").data(land).join("path").attr("class",d=>"w"+(twins.has(d.id)?" t":seas.has(d.id)?" s":"")).attr("d",wpath);
+ const arcs=Object.entries(D).map(([k,r])=>{const a=wp(d3.geoCentroid(cFeat.find(x=>x.properties.a3===k)));const f=twFeat[tw(r)[0].num];const b=f?wp(d3.geoCentroid(f)):a;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);const m=[(a[0]+b[0])/2+dy*.18,(a[1]+b[1])/2-Math.abs(dx)*.18];return{d:`M${a[0]},${a[1]}Q${m[0]},${m[1]} ${b[0]},${b[1]}`,b}});
+ wg.selectAll("path.arc").data(arcs).join("path").attr("class","arc").attr("d",d=>d.d);
+ wg.selectAll("circle.dot").data(arcs).join("circle").attr("class","dot").attr("r",3.5).attr("cx",d=>d.b[0]).attr("cy",d=>d.b[1]);
+ $("wT").textContent=sc==="lo"?"Without their capital regions, Southeast Asia's economies match these":"As productive as their capitals, they would match these";
+ $("wS").textContent="Lines run from each Southeast Asian country to the economy closest in size. Use the buttons above the map to switch scenarios.";
+}
+function rows(){
+ const a=Object.entries(D).sort((x,y)=>val(y[1])-val(x[1]));
+ const mx=sc==="lo"?.75:5.6;
+ $("rows").innerHTML=a.map(([k,r])=>{const w=Math.min(100,(sc==="lo"?r.s:r.r)/mx*100);return `<button class="row" type="button" data-k="${k}"><span class="rn">${esc(r.n)}${r.est?'<span class="est">est.</span>':""}</span><span class="bar" style="--w:${w}%"><i style="width:${w}%"></i><em>${fmtv(val(r))}</em></span><span class="tw">${esc(tw(r)[0].n)}<small>${big(after(r))} vs ${big(tw(r)[0].g)}</small></span></button>`}).join("");
+}
+function table(){
+ $("tbl").querySelector("tbody").innerHTML=Object.values(D).map(r=>`<tr><td>${esc(r.n)}${r.est?'<span class="est">est.</span>':""}</td><td>${esc(r.reg)}</td><td class="n num">${pc(r.s)}</td><td class="n num">${pc(r.p)}</td><td class="n num">${r.r.toFixed(2)}×</td><td class="note">${esc(r.src)}</td></tr>`).join("");
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;sc=b.dataset.k;$("pop").style.display="none";[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===sc));draw();card();world();rows();});
+document.addEventListener("click",e=>{const b=e.target.closest(".row");if(b){choose(b.dataset.k);$("fig").scrollIntoView({behavior:"smooth",block:"center"});}});
+go().catch(()=>{$("card").innerHTML='<p class="note">The map data did not load. Refresh the page to try again.</p>'});
+}
+</script>
+</body>
+</html>
