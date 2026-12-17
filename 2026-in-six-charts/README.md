@@ -1,6 +1,6 @@
 # 2026 in six charts
 
-A year-in-review page of six interactive charts on the economic events that shaped 2026, each paired with the measurement choice behind the headline:
+A year-in-review page of six interactive charts (hover, tap or use the arrow keys to read every value) on the economic events that shaped 2026, each paired with the measurement choice behind the headline:
 
 1. Productivity: the UK's revised output per hour, and US first and revised estimates
 2. Oil: Brent and WTI through the Iran war
