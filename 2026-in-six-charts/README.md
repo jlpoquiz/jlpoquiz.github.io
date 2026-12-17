@@ -3,8 +3,8 @@
 A year-in-review page of six interactive charts (hover, tap or use the arrow keys to read every value) on the economic events that shaped 2026, each paired with the measurement choice behind the headline:
 
 1. Productivity: the UK's revised output per hour, and US first and revised estimates
-2. Oil: Brent and WTI through the Iran war
-3. Inflation: a clickable world map of how much inflation rose in 2026
+2. Inflation: a clickable world map of how much the Iran war's oil shock raised inflation in 2026
+3. Housing: real house prices, price-to-income ratios and rents in six economies since 2019
 4. AI prices: the price of a fixed level of AI performance against earlier technologies and the US software CPI
 5. Box office: takings, tickets and real takings since 2019
 6. Migration: falls from recent peaks in ten destination countries

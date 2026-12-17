@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 in six charts</title>
-<meta name="description" content="A year in review for economists: six interactive charts on 2026, from the UK's productivity revision and the oil shock to a world inflation map, the falling price of AI, the box office and the reversal of rich-world migration.">
+<meta name="description" content="A year in review for economists: six interactive charts on 2026, from the UK's productivity revision and a world map of the Iran war's inflation shock to house prices and rents, the falling price of AI, the box office and the reversal of rich-world migration.">
 <meta name="author" content="John Lourenze Poquiz">
 <link rel="canonical" href="https://jlpoquiz.github.io/2026-in-six-charts/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026 in six charts: the year the numbers needed a second look">
-<meta property="og:description" content="The UK's productivity revision, a war-driven oil shock, a world inflation map, AI's falling price, the box office and migration in reverse.">
+<meta property="og:description" content="The UK's productivity revision, a war-driven inflation shock, house prices and rents, AI's falling price, the box office and migration in reverse.">
 <meta property="og:url" content="https://jlpoquiz.github.io/2026-in-six-charts/">
 <meta property="og:image" content="https://jlpoquiz.github.io/2026-in-six-charts/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A year-in-review page of six interactive charts on the economic events that shaped 2026: revised productivity figures in the UK and US, the oil shock from the Iran war, a clickable world map of how much inflation rose in each country, AI's collapsing price against a jump in the official US software price index, the box office's best year since 2019 in dollars, still below it and further below in tickets, and the sharp fall in net migration to the UK, Canada, the US, Germany and other destinations, against Spain and Japan where it held up. Written like a journal's year in charts for economists.">
+<meta name="claude:search" content="A year-in-review page of six interactive charts on the economic events that shaped 2026: revised productivity figures in the UK and US, a clickable world map of how much the Iran war's oil shock raised inflation in each country, house prices, price-to-income ratios and rents in six economies, AI's collapsing price against a jump in the official US software price index, the box office's best year since 2019 in dollars, still below it and further below in tickets, and the sharp fall in net migration to the UK, Canada, the US, Germany and other destinations, against Spain and Japan where it held up. Written like a journal's year in charts for economists.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,11 +57,11 @@ html{scroll-padding-top:20px}
 <header class="wrap top">
  <p class="kick">Year in review · Data as published by 16 December 2026</p>
  <h1>2026 in six charts: the year the numbers needed a second look</h1>
- <p class="lede">A war sent oil above $100 twice and pushed inflation up in about two-thirds of the world's economies, while the price of AI kept falling. Cinemas had their best year since the pandemic, the rich world's migration boom went into reverse, and the year's best economic news arrived late, in revised form. Behind each chart sits a measurement choice that changed the headline.</p>
+ <p class="lede">A war sent oil above $100 twice and pushed inflation up in about two-thirds of the world's economies, while the price of AI kept falling. House prices slipped behind incomes while rents kept climbing, cinemas had their best year since the pandemic, the rich world's migration boom went into reverse, and the year's best economic news arrived late, in revised form. Behind each chart sits a measurement choice that changed the headline.</p>
  <nav class="toc" aria-label="The six charts">
   <a href="#productivity"><b class="num">+8.8%</b><span>UK output per hour since 2019 on the new measure, against +3.4% on the old</span></a>
-  <a href="#oil"><b class="num">$124</b><span>Brent crude's October average, almost double January's</span></a>
   <a href="#inflation"><b class="num">4.7%</b><span>Average inflation across the world in 2026, by the IMF's October estimate</span></a>
+  <a href="#housing"><b class="num">+33%</b><span>UK rents since 2019, while house prices fell after inflation</span></a>
   <a href="#aiprices"><b class="num">13×</b><span>Yearly fall in the price of a fixed level of AI capability</span></a>
   <a href="#movies"><b class="num">$9.3bn</b><span>US and Canadian box office by mid-December, the best since 2019</span></a>
   <a href="#migration"><b class="num">77,000</b><span>UK net migration in the year to June, down from 944,000 at the 2023 peak</span></a>
@@ -104,6 +104,9 @@ html{scroll-padding-top:20px}
 .tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .tip em{display:block;font-style:normal;color:var(--mute);margin-top:6px;font-size:12px;border-top:1px solid var(--line);padding-top:5px}
 .hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:16px;padding:6px 11px;min-height:36px;font:500 13px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--hot);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--hot)}
 @media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}.lay .txt{order:-1}}
 .pick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:10px;flex-wrap:wrap}
 .pick select{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
@@ -141,29 +144,10 @@ html{scroll-padding-top:20px}
  </div>
 </section>
 
-<section class="ch" id="oil">
- <div class="wrap">
-  <p class="n">2 · Oil<button type="button" class="lk" aria-label="Copy a link to chart 2">Copy link</button></p>
-  <h2>The Iran war sent oil above $100 twice, and peace never quite brought it back</h2>
-  <div class="lay">
-   <div>
-    <svg class="cv" id="c2" role="img" aria-label="Monthly Brent and WTI crude oil prices, January 2025 to November 2026, with war periods shaded"></svg>
-    <p class="key"><span style="color:var(--acc)">■</span> Brent (international) &nbsp; <span style="color:var(--mid)">■</span> WTI (US) &nbsp; <span style="color:var(--hot)">■</span> shaded: fighting or blockade. Monthly averages, US$ a barrel.</p>
-   </div>
-   <div class="txt">
-    <p>The US and Israeli strikes on Iran on 28 February closed the Strait of Hormuz, which carries about a fifth of the world's oil. Flows through the strait fell from 21.6 million barrels a day before the war to 4.9 million in the second quarter, by the EIA's estimate.</p>
-    <p>A June peace deal pulled prices down, but it broke down within weeks: strikes resumed in late June and Washington declared the deal over on 7 July. Tanker attacks in September pushed Brent back above $120 by October. Qatari-mediated talks from late October eased prices in November, though no new deal had been signed by mid-November.</p>
-    <p>Where you stood mattered. Brent, the international benchmark, opened a gap of more than $20 over US crude in October, against about $4 a year earlier. Any single "oil price" understated the shock for importers and overstated it for the US.</p>
-   </div>
-  </div>
-  <p class="src">Sources: FRED (Brent and WTI monthly averages, to November 2026); US EIA via Oil &amp; Gas Journal; Al Jazeera, Reuters, AP and Gulf News reporting on the war's timeline.</p>
- </div>
-</section>
-
 <section class="ch" id="inflation">
  <div class="wrap">
-  <p class="n">3 · Inflation<button type="button" class="lk" aria-label="Copy a link to chart 3">Copy link</button></p>
-  <h2>The oil shock pushed inflation up in two-thirds of economies, but not equally</h2>
+  <p class="n">2 · Inflation<button type="button" class="lk" aria-label="Copy a link to chart 2">Copy link</button></p>
+  <h2>The Iran war pushed inflation up in two-thirds of economies, but not equally</h2>
   <div class="lay">
    <div>
     <label class="pick">Find an economy <select id="cty"><option value="">Choose…</option></select></label>
@@ -175,12 +159,34 @@ html{scroll-padding-top:20px}
     <ol class="rank" id="rank"></ol>
    </div>
    <div class="txt">
+    <p>The US and Israeli strikes on Iran on 28 February closed the Strait of Hormuz, which carries about a fifth of the world's oil. Brent crude averaged more than $100 a barrel from March to May, fell back after a June peace deal that collapsed within weeks, and averaged $124 in October, almost double January's level.</p>
     <p>Among large economies, energy importers in Asia took the sharpest turn. Sri Lanka went from falling prices to 5.3% inflation, the Philippines from 1.7% to 5.6% and India from 2.0% to 5.0%. Gulf economies on the wrong side of a closed strait, such as the UAE, Qatar and Iraq, rose by about 3 points. Italy and France picked up by 1.5 to 2 points, and the US by less than one. Worldwide, the IMF expects prices to rise 4.7% on average this year, and inflation rose in about two-thirds of the economies it covers.</p>
     <p>Japan's inflation actually fell, partly by design. Subsidies held down household energy bills until the autumn, so across East Asia the shock showed up in budgets before it showed up in price indices.</p>
     <p>Central banks leaned against it. The Federal Reserve, under its new chair Kevin Warsh, raised rates in September and December, its first increases since 2023. It made the December call without an official annual inflation rate for October, because the 2025 shutdown had wiped out that month's price collection a year earlier.</p>
    </div>
   </div>
-  <p class="src">Sources: IMF, World Economic Outlook, October 2026 (average consumer prices, annual % change; 2026 is an IMF estimate that includes a projection for the final months), via the IMF DataMapper; OECD, Consumer prices, 3 December 2026 (Japan); UNDP, Military Escalation in the Middle East: Cushioning the Global Shock, June 2026; Federal Reserve FOMC statements, 16 September and 9 December 2026; BLS notice on 12-month CPI changes for October 2026. Grey hatching marks economies where inflation exceeded 15% in 2025, whose changes mostly reflect their own stabilization or crises; they are left out of the ranking.</p>
+  <p class="src">Sources: FRED (Brent crude, monthly averages); Al Jazeera, Reuters and AP reporting on the war's timeline; IMF, World Economic Outlook, October 2026 (average consumer prices, annual % change; 2026 is an IMF estimate that includes a projection for the final months), via the IMF DataMapper; OECD, Consumer prices, 3 December 2026 (Japan); UNDP, Military Escalation in the Middle East: Cushioning the Global Shock, June 2026; Federal Reserve FOMC statements, 16 September and 9 December 2026; BLS notice on 12-month CPI changes for October 2026. Grey hatching marks economies where inflation exceeded 15% in 2025, whose changes mostly reflect their own stabilization or crises; they are left out of the ranking.</p>
+ </div>
+</section>
+
+<section class="ch" id="housing">
+ <div class="wrap">
+  <p class="n">3 · Housing<button type="button" class="lk" aria-label="Copy a link to chart 3">Copy link</button></p>
+  <h2>House prices fell behind incomes, while rents raced ahead</h2>
+  <div class="lay">
+   <div>
+    <div class="tog" id="t2" role="group" aria-label="Measure"><button type="button" data-k="real" aria-pressed="true">Real prices</button><button type="button" data-k="pti" aria-pressed="false">Price to income</button><button type="button" data-k="rent" aria-pressed="false">Rents</button></div>
+    <svg class="cv" id="c2" role="img" aria-label="House prices, price to income ratios and rents in six economies since 2019"></svg>
+    <div class="chips" id="h2c" role="group" aria-label="Highlight a country"></div>
+    <p class="key" id="k2"></p>
+   </div>
+   <div class="txt">
+    <p>Adjusted for inflation, house prices in Britain, Canada and New Zealand now sit below their 2019 levels, and China's are down by a quarter. The BIS puts the fall in global real house prices at 1.7% in the year to the second quarter, the steepest since 2023 and the fourth year of decline. In money terms the picture looks calmer: Nationwide's UK index ended November exactly where it stood a year earlier, and US prices rose about 2% over the year to September, less than inflation.</p>
+    <p>Australia held out until spring. Prices kept rising into April, then fell 8.5% by November, the largest downturn in Cotality's records back to the mid-1980s, after rate rises and tax changes drove investors away. The quarterly official data in the chart do not reach that far yet, and the private monthly indices that do still disagree: Cotality has Brisbane and Perth down about 13% from their peaks, PropTrack a little over 8%.</p>
+    <p>Rents went the other way, up about a third since 2019 in Britain, the US and Canada, faster than consumer prices. Relative to incomes, homes in Britain, Canada and New Zealand cost no more than in 2019; in the US they still cost about 15% more. Whether housing got more affordable depends on which line you read, and on mortgage rates, which none of them show.</p>
+   </div>
+  </div>
+  <p class="src">Sources: BIS residential property prices, real, via FRED (to Q2 2026); OECD, Analytical house price indicators, price-to-income ratio and rent prices (to Q3 2026; the US rent series runs to Q4 2024 and is extended with the BLS rent of primary residence CPI); BIS, Residential property price statistics, Q2 2026 (26 November 2026); Nationwide House Price Index, November 2026; S&amp;P Cotality Case-Shiller, September 2026; Cotality Home Value Index, November 2026; Westpac via Broker News (PropTrack comparison). Indices rebased to their 2019 average.</p>
  </div>
 </section>
 
@@ -254,7 +260,7 @@ html{scroll-padding-top:20px}
 </style>
 <footer class="wrap end">
  <h2>Reading 2026 back</h2>
- <p>Several of these charts will look different by the time anyone writes the history of the year. Productivity will be revised again, deflators will be asked whether they caught the falling price of AI, inflation held down by subsidies will reappear when the subsidies go, box office records will look different in tickets than in dollars, and migration estimates will move as administrative data catch up. The year's numbers are a first draft.</p>
+ <p>Several of these charts will look different by the time anyone writes the history of the year. Productivity will be revised again, deflators will be asked whether they caught the falling price of AI, inflation held down by subsidies will reappear when the subsidies go, Australia's housing slump will reach the official series, box office records will look different in tickets than in dollars, and migration estimates will move as administrative data catch up. The year's numbers are a first draft.</p>
  <p class="dl"><a href="https://docs.google.com/spreadsheets/d/1W7MFWVgrI9mPRxAwu2SaGRBVCdcawzTbk3hk_tArZ7k/edit?usp=sharing" target="_blank" rel="noopener">Download data here</a><span>Every chart's figures in one Google Sheet, with formulas and a link to each source.</span></p>
  <p class="note">Data as published by 16 December 2026. A refresh in late January will add December box office takings, December inflation and US productivity for the fourth quarter. Compiled by John Lourenze Poquiz. <a href="https://jlpoquiz.github.io/">jlpoquiz.github.io</a></p>
 </footer>
@@ -390,19 +396,50 @@ function lines(svg,series,{min,max,ticks,fmt,bands=[],marks=[],n=23,ratio=.58}){
  return geo;
 }
 
-// 2 oil
-const BRENT=[79.27,75.44,72.73,68.13,64.45,71.44,71.04,67.87,67.99,64.54,63.80,62.54,66.60,70.89,103.13,117.29,107.14,85.40,83.76,91.08,114.16,123.93,95.66];
-const WTI=[75.74,71.53,68.24,63.54,62.17,68.17,68.39,64.86,63.96,60.89,60.06,57.97,60.04,64.51,91.38,100.32,102.13,84.81,80.46,83.90,97.31,102.07,89.38];
+// 3 housing (svg id c2)
+const HQ=["2019 Q1","2019 Q2","2019 Q3","2019 Q4","2020 Q1","2020 Q2","2020 Q3","2020 Q4","2021 Q1","2021 Q2","2021 Q3","2021 Q4","2022 Q1","2022 Q2","2022 Q3","2022 Q4","2023 Q1","2023 Q2","2023 Q3","2023 Q4","2024 Q1","2024 Q2","2024 Q3","2024 Q4","2025 Q1","2025 Q2","2025 Q3","2025 Q4","2026 Q1","2026 Q2","2026 Q3"];
+const HRAW={"United Kingdom":[112.0354,111.7198,113.0235,112.4384,112.1297,112.3348,115.1981,118.3291,119.9913,120.442,121.4089,121.0006,122.2217,120.1854,122.4408,119.1114,115.3541,111.8532,113.4931,111.5411,109.9391,109.9853,112.2059,111.4854,111.4309,108.4265,110.3379,109.8644,109.3388,108.5357],
+"United States":[129.8336,129.5824,130.7414,132.3902,133.7952,135.668,138.4143,143.2022,146.1806,149.5414,153.3491,156.874,159.7916,159.4659,156.5648,156.4894,156.5273,156.7146,158.2037,159.7439,159.6266,159.0326,159.8989,160.8532,159.66,158.3354,157.6409,158.2089,156.5339,154.2147],
+"Canada":[152.6572,151.9562,151.84,153.6678,156.3436,160.5375,161.8974,165.2185,167.6074,176.253,177.9225,179.7469,198.6872,187.7454,169.3803,160.6386,159.7751,165.3041,162.7862,156.3676,156.492,156.45,153.1146,150.6307,150.7169,149.2494,145.3493,142.3365,140.4539,139.2252],
+"Australia":[110.7129,109.2496,111.2957,114.8594,116.2681,116.4373,115.5427,117.9981,123.6324,130.957,136.3786,141.0273,141.8381,139.772,132.5022,126.7314,124.4225,126.8132,128.8138,130.6211,131.5506,132.9694,134.5531,134.9086,134.2057,135.5305,136.9664,140.8086,142.2016,141.1636],
+"New Zealand":[155.2219,153.7778,155.8488,159.0308,162.8244,161.8924,168.9748,181.9659,196.8574,201.3281,207.1979,216.2783,209.1248,197.2147,186.1785,179.9556,173.1862,169.4542,169.0654,170.8937,169.9534,165.9624,163.8554,164.5161,162.6095,159.8576,158.1678,157.6544,156.7715,152.5557],
+"China":[109.4584,110.5525,110.3512,108.7462,107.1595,109.9375,110.3074,111.2144,110.5531,112.6308,112.9908,111.0876,109.3304,107.8288,106.4509,105.0432,104.3427,104.8471,103.1349,101.4751,98.9629,96.8513,93.823,92.5967,91.6149,90.6763,88.8506,86.7897,85.1336,84.37]};
+const HREAL={};for(const k in HRAW){const a=HRAW[k],m=(a[0]+a[1]+a[2]+a[3])/4;HREAL[k]=a.map(v=>v/m*100).concat([null])}
+const HPI={"United Kingdom":[101.95,100.04,99.27,98.75,102.51,103.75,101.73,104.9,105.5,106.91,106.49,109.32,111.93,113.45,113.4,109.53,107.95,104.48,104.22,103.75,101.08,100.61,99.41,98.26,99.07,97.53,98.69,98.1,98.71,97.97,null],"United States":[98.83,99.72,100.26,101.19,102.13,93.3,99.55,105.65,96.22,107.71,112.17,115.82,122.55,125.18,122.17,120.51,117.21,117.61,118.92,118.69,118.03,118.2,118.77,119.19,118.84,117.58,117.05,117.12,115.92,115.22,114.73],"Canada":[101.57,98.8,99.42,100.21,101.78,94.31,99.38,105.55,104.55,110.34,113.45,119.25,122.54,125.89,121.05,115.1,114.62,114.25,116.84,116.23,115.44,114.54,112.96,113.24,112.06,109.08,106.42,105.83,104.29,100.07,99.84],"Australia":[99.25,98.84,99.23,102.69,103.23,98.48,96.17,100.66,103.93,112.02,112.03,118.31,118.61,117.34,111.99,113.07,113.91,115.9,117.87,117.59,118.97,120.39,119.05,118.07,116.83,118.91,120.75,121.37,124.75,121.2,117.35],"New Zealand":[100.43,99.8,99.91,99.86,100.79,100.12,103.76,109.73,118.59,123.48,127.79,131.65,128.39,123.39,116.8,110.97,106.62,105.22,104.61,102.95,102.53,100.8,98.69,97.6,95.83,95.41,94.48,92.87,92.1,null,null]};
+const HRENT={"United Kingdom":[99.82,99.89,99.98,100.31,100.62,101.24,101.77,102.04,102.49,102.8,103.17,103.95,104.93,106.0,107.23,108.67,109.87,111.89,114.1,115.51,117.37,119.8,122.23,124.19,126.1,127.02,127.63,129.0,130.11,131.48,133.03],"United States":[98.57,99.59,100.52,101.32,102.24,102.97,103.47,103.81,104.22,104.87,105.71,106.95,108.5,110.41,112.87,115.42,117.93,119.92,121.6,123.33,124.8,126.25,127.61,128.78,129.96,131.08,132.03,132.76,133.47,134.82,135.73],"Canada":[99.06,99.45,100.31,101.17,101.57,101.24,101.69,102.19,102.17,103.08,103.86,104.43,106.17,107.63,108.86,110.16,112.04,113.87,115.74,118.46,121.08,123.43,125.31,126.73,127.78,129.31,131.05,132.76,133.11,133.79,134.43],"Australia":[99.94,100.0,100.05,100.01,100.12,98.83,98.59,98.72,98.74,98.81,98.89,99.12,99.76,100.39,101.58,103.1,104.69,107.12,109.24,110.64,112.92,114.93,116.56,117.8,119.18,120.08,120.98,null,null,null,null],"New Zealand":[98.73,99.54,100.45,101.27,102.41,102.96,103.59,104.22,105.15,106.02,106.9,108.2,109.33,110.59,111.81,112.94,114.1,115.25,116.71,118.04,119.44,120.75,121.91,122.96,123.82,124.62,125.04,125.33,125.35,125.28,125.33]};
+const HV={real:[HREAL,"Real house prices","House prices deflated by consumer prices, 2019 average = 100. Quarterly, to Q2 2026."],
+ pti:[HPI,"House price to income","House prices relative to disposable income per head, 2019 average = 100. To Q3 2026; New Zealand to Q1. China not covered."],
+ rent:[HRENT,"Rents","Rent price indices, not adjusted for inflation, 2019 average = 100. US extended from 2025 with the BLS rent CPI; Australia to Q3 2025. China not covered."]};
+const HSH={"United Kingdom":"UK","United States":"US","New Zealand":"NZ"};
+let v2="real",hl2="United Kingdom";
 function c2(){
- const c2geo=lines($("c2"),[{v:BRENT,c:css("--acc"),label:"Brent"},{v:WTI,c:css("--mid"),label:"WTI"}],
-  {min:40,max:140,ticks:[50,75,100,125],fmt:t=>"$"+t,bands:[[13.9,17.5],[17.9,21.95]],marks:[[13.9,"War begins, 28 Feb",0],[17.5,"June deal",1,1],[17.9,"Fighting resumes",2]]});
- const svg=$("c2"),{x,y,T,B,H}=c2geo;
- const EV={13:"War begins on 28 February",17:"June peace deal",18:"Deal declared over, 7 July",20:"Tanker attacks",22:"Qatari-mediated talks"};
- scrub(svg,BRENT.length,x,T-6,H-B,i=>({pts:[[y(BRENT[i]),css("--acc")],[y(WTI[i]),css("--mid")]],
-  html:`<b>${MON[i%12]} ${2025+Math.floor(i/12)}</b>`+sw(css("--acc"),"Brent","$"+BRENT[i].toFixed(2))+sw(css("--mid"),"WTI","$"+WTI[i].toFixed(2))
-   +kv("Brent premium","$"+(BRENT[i]-WTI[i]).toFixed(2))+kv("Brent vs Jan 2025",sg((BRENT[i]/BRENT[0]-1)*100,0)+"%")
-   +(EV[i]?`<em>${EV[i]}</em>`:"<em>Monthly average, US$ a barrel</em>")}),"Brent and WTI crude prices by month, January 2025 to November 2026");
+ const[S,lab,key]=HV[v2];if(!S[hl2])hl2="United Kingdom";
+ $("k2").textContent=key+" Pick a country below the chart to highlight it.";
+ $("h2c").replaceChildren(...Object.keys(S).map(k=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=k;b.setAttribute("aria-pressed",k===hl2);return b}));
+ const svg=$("c2"),[W,H]=size(svg,.58,280,380),wide=W>520,n=HQ.length;
+ const L=34,R=wide?96:12,T=16,B=28;
+ const vals=Object.values(S).flat().filter(v=>v!=null),min=Math.floor(Math.min(...vals)/10)*10,max=Math.ceil(Math.max(...vals)/10)*10;
+ const x=i=>L+i/(n-1)*(W-L-R),y=v=>T+(max-v)/(max-min)*(H-T-B);
+ const step=max-min>60?20:10;
+ for(let t=Math.ceil(min/step)*step;t<=max;t+=step){svg.append(h("line",{x1:L,x2:W-R,y1:y(t),y2:y(t),class:t===100?"zero":"ax"}));svg.append(h("text",{x:L-6,y:y(t)+4,"text-anchor":"end"},t))}
+ if(min<100&&max>100&&100%step)svg.append(h("line",{x1:L,x2:W-R,y1:y(100),y2:y(100),class:"zero"}));
+ for(let i=0;i<n;i+=4)svg.append(h("text",{x:x(i),y:H-8,"text-anchor":"middle"},HQ[i].slice(0,4)));
+ const last=a=>a.length-1-[...a].reverse().findIndex(v=>v!=null);
+ const keys=Object.keys(S).sort((a,b)=>(a===hl2)-(b===hl2));
+ keys.forEach(k=>{let d="",pen=false;S[k].forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1);pen=true});
+  const on=k===hl2;svg.append(h("path",{d,fill:"none",stroke:on?css("--hot"):css("--hi"),"stroke-width":on?3:1.8,"stroke-linejoin":"round"}))});
+ const ends=keys.map(k=>{const i=last(S[k]);return[k,i,S[k][i],y(S[k][i])]});
+ ends.forEach(([k,i,v])=>svg.append(h("circle",{cx:x(i),cy:y(v),r:k===hl2?4.5:3,fill:k===hl2?css("--hot"):css("--hi")})));
+ if(wide){const lb=[...ends].sort((a,b)=>a[3]-b[3]);for(let j=1;j<lb.length;j++)if(lb[j][3]-lb[j-1][3]<14)lb[j][3]=lb[j-1][3]+14;
+  lb.forEach(([k,i,v,yy])=>svg.append(h("text",{x:x(n-1)+8,y:yy+4,class:k===hl2?"lab":"",style:k===hl2?"fill:"+css("--hot"):""},(HSH[k]||k)+" "+v.toFixed(0))))}
+ else{const e=ends.find(z=>z[0]===hl2);svg.append(h("text",{x:x(e[1]),y:y(e[2])-10,"text-anchor":"end",class:"lab",style:"paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:"+css("--hot")},(HSH[hl2]||hl2)+" "+e[2].toFixed(0)))}
+ scrub(svg,n,x,T,H-B,i=>{const ks=Object.keys(S).filter(k=>S[k][i]!=null).sort((a,b)=>S[b][i]-S[a][i]);
+  const pts=ks.map(k=>[y(S[k][i]),k===hl2?css("--hot"):css("--hi")]);if(!pts.length)pts.push([y(100),css("--hi")]);
+  const au=v2==="real"&&i>=28?"<em>Australia has fallen 8.5% since April in Cotality's monthly index, after this quarter's data</em>":`<em>${lab}, 2019 average = 100</em>`;
+  return{pts,html:`<b>${HQ[i]}</b>`+(ks.length?ks.map(k=>sw(k===hl2?css("--hot"):css("--hi"),k===hl2?`<strong>${k}</strong>`:k,S[k][i].toFixed(1))).join(""):kv("No data yet",""))+au}},lab+" in six economies, 2019 to 2026");
 }
+$("t2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;v2=b.dataset.k;press($("t2"),v2);c2()});
+$("h2c").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hl2=b.dataset.k;c2()});
 
 // 3 inflation map
 const BINS=[[-Infinity,-1,"--f2","Fell more than 1 pt"],[-1,0,"--f1","Fell up to 1 pt"],[0,1,"--r1","Up 0–1 pt"],[1,2,"--r2","Up 1–2 pts"],[2,3,"--r3","Up 2–3 pts"],[3,4,"--r4","Up 3–4 pts"],[4,Infinity,"--r5","Up 4 pts or more"]];
